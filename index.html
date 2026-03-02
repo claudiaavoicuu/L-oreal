@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>123 Years in 47 Days   Claudia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neuehttps://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #FDE8F0;
+      --blush: #FAC8DA;
+      --pink: #F79EC0;
+      --deep-pink: #E0457B;
+      --charcoal: #1C1C1C;
+      --mid: #5A5A5A;
+      --light: #9A9A9A;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo {
+      font-family: 'Pinyon Script', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    nav .nav-links { display: flex; gap: 2.5rem; }
+    nav .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav .nav-links a:hover { color: var(--deep-pink); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .hero-bg-number {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(12rem, 28vw, 26rem);
+      font-weight: 400;
+      color: var(--blush);
+      opacity: 0.55;
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.02em;
+      animation: fadeUp 1.4s ease forwards;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 820px; }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-pink);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero-title {
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(4rem, 9vw, 9rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--deep-pink);
+    }
+    .hero-sub {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 500px;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; right: 3rem;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--light);
+      writing-mode: vertical-rl;
+      animation: fadeUp 1s ease 1s both;
+    }
+
+    /* SECTION WRAPPER */
+    section { padding: 7rem 3rem; }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 2.5rem;
+    }
+    .section-body {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--mid);
+      max-width: 620px;
+    }
+    .section-body p + p { margin-top: 1.2rem; }
+
+    /* VISUALS */
+    #visuals .section-label,
+    #visuals .section-title,
+    #visuals .section-body,
+    #visuals .section-body p {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px; height: 1px;
+      background: var(--pink);
+      margin: 2rem 0;
+    }
+
+    /* STATS STRIP */
+    .stats {
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0;
+    }
+    .stat-item {
+      padding: 4rem 3rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 400;
+      color: var(--blush);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* INSIGHT */
+    .insight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .insight-visual {
+      background: var(--blush);
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .insight-visual .placeholder-text {
+      font-family: 'Pinyon Script', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--deep-pink);
+      text-align: center;
+      padding: 2rem;
+      text-transform: uppercase;
+    }
+    .insight-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    #insight .section-body {
+      font-size: 1.2rem;
+      max-width: 700px;
+    }
+    #insight .section-body p[style*="font-size:0.75rem"] {
+      font-size: 1.2rem !important;
+    }
+
+    /* STRATEGY */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 4rem;
+    }
+    .strategy-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .strategy-card:hover {
+      background: var(--blush);
+      transform: translateY(-4px);
+    }
+    .strategy-card .card-num {
+      font-family: 'Pinyon Script', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--pink);
+      margin-bottom: 1rem;
+    }
+    .strategy-card h3 {
+      font-family: 'Pinyon Script', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+    .strategy-card p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--mid);
+    }
+
+    /* QUOTE */
+    .quote-section {
+      background: var(--blush);
+      text-align: center;
+      padding: 8rem 3rem;
+    }
+    .quote-section blockquote {
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.3;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      color: var(--charcoal);
+    }
+    .quote-source {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-pink);
+    }
+
+    /* VISUALS GRID */
+    .visuals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .visual-slot {
+      background: var(--blush);
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .visual-slot img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .visual-slot .slot-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-pink);
+      text-align: center;
+      padding: 1rem;
+    }
+    .visual-slot.tall { grid-row: span 2; aspect-ratio: auto; }
+
+    /* LAUNCH */
+    .launch-banner {
+      background: var(--charcoal);
+      padding: 7rem 3rem;
+      text-align: center;
+    }
+    .launch-banner .launch-pre {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 1.5rem;
+    }
+    .launch-banner .launch-headline {
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    .launch-banner .launch-headline em {
+      color: var(--blush);
+      font-style: italic;
+    }
+    .launch-banner .launch-sub {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-photo {
+      background: var(--blush);
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about-photo .slot-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-pink);
+    }
+    .about-role {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--pink);
+      color: var(--deep-pink);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .about-name {
+      font-family: 'Pinyon Script', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+    .about-note {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--mid);
+      margin-top: 1.5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .footer-name {
+      font-family: 'Pinyon Script', serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+    footer .footer-note {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--light);
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 0 1.5rem 4rem; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .insight, .about { grid-template-columns: 1fr; gap: 3rem; }
+      .strategy-grid { grid-template-columns: 1fr; }
+      .visuals-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Claudia</a>
+    <div class="nav-links">
+      <a href="#insight">Insight</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#visuals">Campaign</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="loreal-logo.png" alt="L'Oréal Paris" style="position:absolute; bottom: 1.2rem; left: 3rem; width: 80px; opacity: 0.7; mix-blend-mode: multiply;" />
+    <div class="hero-bg-number">123</div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">L'Oréal Paris   Campaign Concept, 2026</p>
+      <h1 class="hero-title">123 Years<br/><em>in 47 Days</em></h1>
+      <p class="hero-sub">A campaign that turns L'Oréal's most iconic tagline into action   because "I'm worth it" was never meant to mean someday.</p>
+    </div>
+    <span class="hero-scroll">Scroll</span>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item reveal">
+      <div class="stat-number">123</div>
+      <div class="stat-label">Years until global gender pay parity, at current pace</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">47</div>
+      <div class="stat-label">Days per year women effectively work for free, according to TUC</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">1909</div>
+      <div class="stat-label">The year L'Oréal was founded   123 years of brand, lived in real time</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT -->
+  <section id="insight">
+    <div class="insight">
+      <div class="reveal">
+        <p class="section-label">The Insight</p>
+        <h2 class="section-title">The gap isn't in the paycheck.<br/>It's on the ladder.</h2>
+        <div class="divider"></div>
+        <div class="section-body">
+          <p>People believe the gender pay gap has closed because women are paid the same as men for the same role. The real inequality is invisible: women simply don't climb to the top. The C-Suite remains disproportionately male.</p>
+          <p>The consequence? When you account for career trajectory, women effectively work 47 days of every year for free. Not because of a salary line   but because of a ceiling.</p>
+          <p>Meanwhile, the World Economic Forum's 2026 Gender Gap Report estimates it will take 123 years to reach full parity globally, across the 100 economies studied.</p>
+          <p style="font-size:0.75rem; color: var(--light); margin-top:1.5rem;">Sources: TUC / BBC News · WEF Global Gender Gap Report 2026</p>
+        </div>
+      </div>
+      <div class="insight-visual reveal">
+        <img id="insight-img" src="design_loreal.png" alt="Campaign insight visual" style="display:block;" />
+        <div class="placeholder-text" style="display:none;">Key Visual<br/>Insert Image Here</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-section reveal">
+    <blockquote>"Because I'm worth it" has always been about self-worth right now   not someday.</blockquote>
+    <p class="quote-source">Campaign Strategic Premise</p>
+  </div>
+
+  <!-- STRATEGY -->
+  <section id="strategy">
+    <p class="section-label reveal">The Strategy</p>
+    <h2 class="section-title reveal">The brand living its own tagline.</h2>
+    <div class="strategy-grid">
+      <div class="strategy-card reveal">
+        <div class="card-num">01</div>
+        <h3>The What</h3>
+        <p>The campaign transforms "I'm worth it" from a declaration into a demonstrable act. L'Oréal doesn't just say women are worth it   it proves it by giving 47 women 47 days of fully paid, unbothered time off every year.</p>
+      </div>
+      <div class="strategy-card reveal">
+        <div class="card-num">02</div>
+        <h3>The Idea</h3>
+        <p>47 women. 47 free days. Real rest, real equality   for a year. The women will not be contacted during the 47 days so they truly experience what men experience by default. On the final day, they gather in Brussels, a statement to the European Commission.</p>
+      </div>
+      <div class="strategy-card reveal">
+        <div class="card-num">03</div>
+        <h3>The Event</h3>
+        <p>The closing experience will take place in Brussels   a deliberate political statement. Women from around the world attend. Projections show the women's world 123 years ago and how much has changed, proving parity can be reached sooner.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAUNCH -->
+  <div class="launch-banner reveal">
+    <p class="launch-pre">Campaign Launch Line</p>
+    <h2 class="launch-headline">We can't wait<br/><em>123 years.</em><br/>So we're starting with<br/><em>47 days.</em></h2>
+    <p class="launch-sub">L'Oréal Paris   Founded 1909. Worth it since day one.</p>
+  </div>
+
+  <!-- VISUALS -->
+  <section id="visuals">
+    <p class="section-label reveal">Campaign Visuals</p>
+    <h2 class="section-title reveal"><strong>What can 123 years do?</strong></h2>
+    <div class="section-body reveal">
+      <p>The launch sequence shows iconic imagery from 123 years in the past   Paris, women's lives, the world. Each banner reveals how far we've come. The final frame: <em>"123 years ago, L'Oréal didn't exist."</em> Now it does. And it's not waiting.</p>
+    </div>
+    <!-- <div class="visuals-grid">
+      <div class="visual-slot tall reveal">
+        <img src="" alt="Visual 1" />
+        <div class="slot-label">Hero Visual<br/>Campaign Banner 1</div>
+      </div>
+      <div class="visual-slot reveal">
+        <img src="" alt="Visual 2" />
+        <div class="slot-label">Paris 1902<br/>Banner Frame</div>
+      </div>
+      <div class="visual-slot reveal">
+        <img src="" alt="Visual 3" />
+        <div class="slot-label">Brussels Event<br/>Activation</div>
+      </div>
+      <div class="visual-slot reveal">
+        <img src="" alt="Visual 4" />
+        <div class="slot-label">47 Women<br/>Portrait Series</div>
+      </div>
+      <div class="visual-slot reveal">
+        <img src="" alt="Visual 5" />
+        <div class="slot-label">Social Content<br/>ATL Integration</div>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div class="about-photo reveal">
+        <img id="about-img" src="claudia-photo.jpeg" alt="Claudia" style="display:block;" />
+
+      </div>
+      <div class="reveal">
+
+        <h2 class="about-name">Claudia</h2>
+        <div class="divider"></div>
+        <p class="about-note">This is a personal project developed in response to a creative brief for an open competition. Every element   from the strategic insight to the campaign idea, execution, and launch concept   was conceived and developed independently.</p>
+        <p class="about-note">The campaign was built on a belief that the most powerful brand acts aren't statements. They're lived commitments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Claudia   Portfolio 2026</span>
+    <span class="footer-note">123 Years in 47 Days · L'Oréal Paris Campaign Concept</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
